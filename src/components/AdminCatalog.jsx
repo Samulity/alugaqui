@@ -1,10 +1,10 @@
-import { loansKey } from './loanData.js'
-import { toolStates } from './equipmentStatus.js'
-import { categoriesKey, maintenanceKey, toolsKey, useCategories, useTools } from './catalogData.js'
-import { ToolDetails } from './Catalog.jsx'
+import { loansKey } from '../api/loanData.js'
+import { toolStates } from '../utils/equipmentStatus.js'
+import { categoriesKey, maintenanceKey, toolsKey, useCategories, useTools } from '../api/catalogData.js'
+import ToolDetails from './ToolDetails.jsx'
 import { AdminSection } from './AdminSection.jsx'
 import { AdminMaintenance } from './AdminMaintenance.jsx'
-import { readText } from './formFields.js'
+import { readText } from '../utils/formFields.js'
 
 function CategoryFields({ record }) {
   return (

@@ -1,39 +1,7 @@
 import { useState } from 'react'
-import { useCategories, useTools } from './catalogData.js'
-
-import { toolStates } from './equipmentStatus.js'
-
-export function Records({ query, empty, children, className = '' }) {
-  if (query.isPending) return <p className="list-message" role="status">Carregando…</p>
-
-  if (query.isError) {
-    return (
-      <div className="catalog-feedback">
-        <p className="error" role="alert">Não foi possível carregar a lista.</p>
-        <button type="button" onClick={() => query.refetch()} disabled={query.isFetching}>
-          {query.isFetching ? 'Carregando…' : 'Tentar novamente'}
-        </button>
-      </div>
-    )
-  }
-
-  if (query.data.length === 0) return <p className="list-message" role="status">{empty}</p>
-
-  return <ul className={`record-list ${className}`}>{query.data.map(children)}</ul>
-}
-
-export function ToolDetails({ tool }) {
-  return (
-    <div className="record-details">
-      <strong>{tool.nome}</strong>
-      <span>Categoria: {tool.categoria.nome}</span>
-      <span>Estado: {toolStates[tool.estado] ?? tool.estado}</span>
-      <span className={`availability ${tool.disponivel ? 'available' : 'unavailable'}`}>
-        {tool.disponivel ? 'Disponível' : 'Indisponível'}
-      </span>
-    </div>
-  )
-}
+import { useCategories, useTools } from '../api/catalogData.js'
+import Records from './Records.jsx'
+import ToolDetails from './ToolDetails.jsx'
 
 function normalizeName(value) {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR')

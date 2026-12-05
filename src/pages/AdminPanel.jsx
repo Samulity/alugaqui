@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
-import AdminCatalog from './AdminCatalog.jsx'
-import { AdminLoans } from './Loans.jsx'
+import AdminCatalog from '../components/AdminCatalog.jsx'
+import AdminLoans from '../components/AdminLoans.jsx'
 
 const sections = [
   ['categorias', 'Categorias'],

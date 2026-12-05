@@ -11,6 +11,13 @@ Aplicação em React e Vite para consultar ferramentas, solicitar empréstimos e
 
 Use `npm run lint` para verificar o código e `npm run build` para gerar a versão de produção em `dist`.
 
+## Estrutura do projeto
+
+- `src/main.jsx` é a entrada do app e `src/App.jsx` compõe a autenticação e as rotas.
+- `src/pages/` reúne as telas de login, catálogo, empréstimos do usuário e painel administrativo.
+- `src/components/` reúne os componentes compartilhados e as seções administrativas.
+- `src/api/` reúne o cliente Supabase e os módulos de acesso a dados. `src/utils/` reúne funções e constantes compartilhadas.
+
 ## Preparar um banco novo
 
 No SQL Editor do Supabase, execute os arquivos completos nesta ordem:

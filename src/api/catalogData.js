@@ -39,3 +39,19 @@ export function useTools(activeCategoriesOnly) {
 }
 
 export const maintenanceKey = ['manutencoes']
+
+export function useMaintenance() {
+  return useQuery({
+    queryKey: maintenanceKey,
+    queryFn: async ({ signal }) => {
+      const { data, error } = await supabase.from('manutencoes_ferramentas')
+        .select('id_manutencao_ferramenta, id_ferramenta, descricao, data_manutencao, custo, status, status_para_revisao, ferramenta:ferramentas(nome)')
+        .order('data_manutencao', { ascending: false })
+        .order('id_manutencao_ferramenta', { ascending: false })
+        .abortSignal(signal)
+
+      if (error) throw error
+      return data
+    },
+  })
+}

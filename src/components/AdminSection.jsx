@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { supabase } from './supabase.js'
-import { Records } from './Catalog.jsx'
+import { removeRecord, saveRecord } from '../api/adminData.js'
+import Records from './Records.jsx'
 
 export function AdminSection({ title, editor, query, children, formMessage }) {
   const [record, setRecord] = useState(null)
@@ -13,26 +13,12 @@ export function AdminSection({ title, editor, query, children, formMessage }) {
   }
 
   const save = useMutation({
-    mutationFn: async ({ values, id }) => {
-      const table = supabase.from(editor.table)
-      const write = id == null ? table.insert(values) : table.update(values).eq(editor.id, id)
-      const { error } = await write.select(editor.id).single()
-      if (error) throw error
-    },
+    mutationFn: ({ values, id }) => saveRecord(editor.table, editor.id, values, id),
     onSuccess: refreshLists,
   })
 
   const remove = useMutation({
-    mutationFn: async (id) => {
-      const { data, error } = await supabase.from(editor.table)
-        .delete()
-        .eq(editor.id, id)
-        .select(editor.id)
-        .maybeSingle()
-
-      if (error) throw error
-      if (!data) throw new Error('Registro não encontrado ou sem permissão para excluir.')
-    },
+    mutationFn: (id) => removeRecord(editor.table, editor.id, id),
     onSuccess: async (_, id) => {
       if (record?.[editor.id] === id) {
         setRecord(null)

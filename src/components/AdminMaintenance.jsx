@@ -1,10 +1,8 @@
-import { loansKey } from './loanData.js'
-import { useQuery } from '@tanstack/react-query'
-import { supabase } from './supabase.js'
+import { loansKey } from '../api/loanData.js'
 import { AdminSection } from './AdminSection.jsx'
-import { readText } from './formFields.js'
-import { maintenanceKey, toolsKey } from './catalogData.js'
-import { maintenanceStatuses } from './equipmentStatus.js'
+import { readText } from '../utils/formFields.js'
+import { maintenanceKey, toolsKey, useMaintenance } from '../api/catalogData.js'
+import { maintenanceStatuses } from '../utils/equipmentStatus.js'
 
 const costFormatter = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 
@@ -70,19 +68,7 @@ function MaintenanceFields({ record, tools }) {
 }
 
 export function AdminMaintenance({ tools }) {
-  const maintenance = useQuery({
-    queryKey: maintenanceKey,
-    queryFn: async ({ signal }) => {
-      const { data, error } = await supabase.from('manutencoes_ferramentas')
-        .select('id_manutencao_ferramenta, id_ferramenta, descricao, data_manutencao, custo, status, status_para_revisao, ferramenta:ferramentas(nome)')
-        .order('data_manutencao', { ascending: false })
-        .order('id_manutencao_ferramenta', { ascending: false })
-        .abortSignal(signal)
-
-      if (error) throw error
-      return data
-    },
-  })
+  const maintenance = useMaintenance()
 
   let formMessage = ''
   if (tools.isPending) formMessage = 'Carregando ferramentas…'
